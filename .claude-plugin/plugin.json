@@ -1,7 +1,7 @@
 {
   "name": "sean-skills",
   "description": "A personal agent plugin for Claude Code and Codex.",
-  "version": "0.0.14",
+  "version": "0.0.15",
   "author": {
     "name": "XiangZhang",
     "email": "xiang9156@gmail.com"

@@ -39,6 +39,8 @@ Treat one representative as sufficient for an equivalence partition. Add boundar
 
 ## Preserve signal
 
-- Tests must be deterministic and order-independent. Control nondeterminism at its source; do not compensate with retries, arbitrary sleeps, widened timeouts, or execution order.
+- Tests must be deterministic and order-independent. Control nondeterminism at its source.
+- Wait for conditions, not time: synchronize on the signal or observable state that marks completion. A timeout bounds a failure; it never synchronizes.
+- Treat a flaky or timing-out test as a bug. Find the race or missing readiness signal before changing the test; it may be in production code.
 - Make failures identify the violated contract and minimal triggering context.
 - Treat coverage metrics and test counts as diagnostics, never targets.
