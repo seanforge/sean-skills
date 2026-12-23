@@ -11,21 +11,19 @@ Preserve explicit validation requirements and public contracts.
 
 ## Test logic, not the source
 
-Tests check what the code decides, computes, or changes. An assertion that restates the source checks nothing.
-
-Keep an assertion only if a logic bug could fail it. If only an edit to the restated text, value, or structure could, delete it, even inside a good test. Never update it to match the edit.
+Tests check what the code decides, computes, or changes. An assertion has value only if a logic bug could fail it. One that fails only when the text, value, or structure it restates is edited has none, even inside a good test.
 
 Examples, not a complete list:
 
 | Do not assert | Assert instead |
 |---|---|
 | Wording of messages, prompts, labels, or logs | The resulting behavior, state, or data |
-| Error messages | Error type or code, or else the data that identifies the failure; and the resulting state |
+| Error messages | Error type or code, or else only the runtime data that identifies the failure, not the words around it; and the resulting state |
 | Constants, config, schemas, lists, or ordering copied from the source | The behavior they control, including that a default or limit takes effect |
 | Internal calls, a mock's configured return value, or the test's own fixture data | The result or effect visible to the caller |
 | Absence of removed code or text | Nothing |
 
-Exceptions: keep assertions on exact text or order that a program outside the codebase parses (a model is not one), on access restrictions, and on leaks of secrets or private data.
+Exceptions: exact text or order that a program outside the codebase parses (a model is not one), access restrictions, and leaks of secrets or private data.
 
 ## Select tests
 
@@ -37,7 +35,6 @@ Test behavior through the deep interface its callers use: a small surface hiding
 
 - Extend the existing tests at that interface before adding a new test file.
 - Test an internal unit directly only when its logic is complex and its failure cases are impractical to reach through the interface.
-- When interface tests cover the changed behavior, delete the shallower tests that duplicate them.
 - Reserve E2E for critical behavior that no module interface can exercise. Enter through the system's external interface and run the real production path to an observable result.
 
 ## Design cases
