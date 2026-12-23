@@ -33,7 +33,7 @@ Ask what goes wrong if the behavior breaks unnoticed. If nothing that matters, o
 
 ## Test at deep interfaces
 
-Test behavior through the deep interface its callers use: a small surface hiding substantial behavior. Do not test the internals behind it, or shallow code such as pass-throughs, wiring, mapping, and configuration.
+Test behavior through the deep interface its callers use: a small surface hiding substantial behavior. Do not write separate tests for the internals behind it, or for shallow code such as pass-throughs, wiring, mapping, and configuration.
 
 - Extend the existing tests at that interface before adding a new test file.
 - Test an internal unit directly only when its logic is complex and its failure cases are impractical to reach through the interface.
