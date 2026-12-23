@@ -38,7 +38,7 @@ Test behavior through the deep interface its callers use: a small surface hiding
 - Extend the existing tests at that interface before adding a new test file.
 - Test an internal unit directly only when its logic is complex and its failure cases are impractical to reach through the interface.
 - When interface tests cover the changed behavior, delete the shallower tests that duplicate them.
-- Reserve E2E for critical behavior that no module interface can exercise.
+- Reserve E2E for critical behavior that no module interface can exercise. Enter through the system's external interface and run the real production path to an observable result.
 
 ## Design cases
 
