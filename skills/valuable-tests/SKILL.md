@@ -19,7 +19,7 @@ Examples, not a complete list:
 
 | Do not assert | Assert instead |
 |---|---|
-| Wording of messages, prompts, labels, or logs | The resulting behavior; when logic selects or fills the text, only the part that shows the selection or data |
+| Wording of messages, prompts, labels, or logs | The resulting behavior, state, or data |
 | Error messages | Error type or code, or else the data that identifies the failure; and the resulting state |
 | Constants, config, schemas, lists, or ordering copied from the source | The behavior they control, including that a default or limit takes effect |
 | Internal calls, a mock's configured return value, or the test's own fixture data | The result or effect visible to the caller |
@@ -29,7 +29,8 @@ Exceptions: keep assertions on exact text or order that a program outside the co
 
 ## Select tests
 
-- Use risk-based test selection. Each test must protect against a distinct, in-scope regression.
+- Ask what goes wrong if the behavior breaks unnoticed. If nothing that matters, do not test it.
+- Each test must protect against a distinct, in-scope regression.
 - Stop when an additional test would duplicate an existing failure signal or address only speculative risk.
 
 ## Test at deep interfaces
